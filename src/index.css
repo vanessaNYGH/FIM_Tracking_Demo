@@ -1,0 +1,118 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 添加你的自定义样式 */
+@layer base {
+  html {
+    height: 100%;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    /* background: linear-gradient(#141e30, #446891); */
+    min-height: 100vh;
+  }
+}
+
+/* 浮动标签输入框效果 */
+.floating-input {
+  @apply w-full py-3 px-0 text-white bg-transparent border-0 border-b-2 border-white outline-none text-lg;
+}
+
+.floating-input:focus {
+  @apply border-cyan-400;
+}
+
+.floating-label {
+  @apply absolute top-3 left-0 text-white pointer-events-none transition-all duration-300 text-lg;
+}
+
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label {
+  @apply -top-5 text-cyan-400 text-sm;
+}
+
+/* 霓虹按钮效果 */
+.neon-button {
+  @apply relative inline-block px-8 py-4 text-cyan-400 text-lg uppercase tracking-wider no-underline overflow-hidden transition-all duration-500 mt-10;
+}
+
+.neon-button:hover {
+  @apply bg-cyan-400 text-white rounded shadow-neon;
+}
+
+.neon-span {
+  @apply absolute block;
+}
+
+.neon-span:nth-child(1) {
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #03e9f4);
+  animation: btn-anim1 1s linear infinite;
+}
+
+.neon-span:nth-child(2) {
+  top: -100%;
+  right: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #03e9f4);
+  animation: btn-anim2 1s linear infinite;
+  animation-delay: 0.25s;
+}
+
+.neon-span:nth-child(3) {
+  bottom: 0;
+  right: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(270deg, transparent, #03e9f4);
+  animation: btn-anim3 1s linear infinite;
+  animation-delay: 0.5s;
+}
+
+.neon-span:nth-child(4) {
+  bottom: -100%;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(360deg, transparent, #03e9f4);
+  animation: btn-anim4 1s linear infinite;
+  animation-delay: 0.75s;
+}
+
+@keyframes btn-anim1 {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+
+@keyframes btn-anim2 {
+  0% { top: -100%; }
+  50%, 100% { top: 100%; }
+}
+
+@keyframes btn-anim3 {
+  0% { right: -100%; }
+  50%, 100% { right: 100%; }
+}
+
+@keyframes btn-anim4 {
+  0% { bottom: -100%; }
+  50%, 100% { bottom: 100%; }
+}
+
+/* 自定义阴影 */
+.shadow-neon {
+  box-shadow: 
+    0 0 5px #03e9f4,
+    0 0 25px #03e9f4,
+    0 0 50px #03e9f4,
+    0 0 100px #03e9f4;
+}

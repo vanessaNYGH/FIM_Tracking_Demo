@@ -1,0 +1,18 @@
+[
+    {
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "username": "therapist",
+      "password": "therapist123",
+      "role": "therapist"
+    },
+    {
+      "username": "clerk",
+      "password": "clerk123",
+      "role": "clerk"
+    }
+  ]
+  
